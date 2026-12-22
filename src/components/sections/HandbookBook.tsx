@@ -16,7 +16,7 @@ function createBookPages(): HTMLElement[] {
   frontCover.style.cssText =
     "position:relative;width:100%;height:100%;box-sizing:border-box;overflow:hidden;";
   frontCover.innerHTML = `
-    <div class="poster-gradient" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,40px) clamp(24px,3.5vw,36px);box-sizing:border-box;border-radius:0 18px 18px 0;border:1px solid rgba(255,255,255,0.3);box-shadow:inset 10px 0 22px rgba(11,11,36,0.16);color:#FFFFFF;overflow:hidden;background:linear-gradient(135deg,#F0359C 0%,#7B5CF0 52%,#2EE6F5 100%);">
+    <div class="poster-gradient" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(36px,4.5vw,52px) clamp(32px,4vw,48px);box-sizing:border-box;border-radius:0 18px 18px 0;border:1px solid rgba(255,255,255,0.3);box-shadow:inset 10px 0 22px rgba(11,11,36,0.16);color:#FFFFFF;overflow:hidden;background:linear-gradient(135deg,#F0359C 0%,#7B5CF0 52%,#2EE6F5 100%);">
       <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,0.32);padding-bottom:18px;">
         <span style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:42px;background:#FFFFFF;border-radius:10px;padding:5px;box-sizing:border-box;flex-shrink:0;box-shadow:0 6px 16px rgba(11,11,36,0.2);">
           <img src="/logos/ef-hult-prize.png" alt="EF Hult Prize" style="width:100%;height:100%;object-fit:contain;display:block;" />
@@ -94,20 +94,20 @@ function createBookPages(): HTMLElement[] {
   backCover.style.cssText =
     "position:relative;width:100%;height:100%;box-sizing:border-box;overflow:hidden;";
   backCover.innerHTML = `
-    <div class="poster-gradient" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,40px) clamp(24px,3.5vw,36px);box-sizing:border-box;border-radius:18px 0 0 18px;border:1px solid rgba(255,255,255,0.3);box-shadow:inset -10px 0 22px rgba(11,11,36,0.16);color:#FFFFFF;overflow:hidden;background:linear-gradient(135deg,#F0359C 0%,#7B5CF0 52%,#2EE6F5 100%);">
+    <div class="poster-gradient" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(36px,4.5vw,52px) clamp(32px,4vw,48px);box-sizing:border-box;border-radius:18px 0 0 18px;border:1px solid rgba(255,255,255,0.3);box-shadow:inset -10px 0 22px rgba(11,11,36,0.16);color:#FFFFFF;overflow:hidden;background:linear-gradient(135deg,#F0359C 0%,#7B5CF0 52%,#2EE6F5 100%);">
       <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,0.32);padding-bottom:18px;">
         <span style="font-size:16px;font-weight:600;color:#FFFFFF;">University of Dhaka</span>
         <span style="font-size:16px;font-weight:700;letter-spacing:0.04em;color:#FFFFFF;white-space:nowrap;">2026–27</span>
       </div>
-      <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;padding:20px 0;">
+      <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:14px;padding:20px 0;">
         <p style="font-size:16px;font-weight:600;letter-spacing:0.02em;color:rgba(255,255,255,0.92);margin:0;">EF Hult Prize at DU</p>
         <p style="font-family:var(--font-syne),sans-serif;font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.12;letter-spacing:-0.02em;color:#FFFFFF;margin:0;text-wrap:balance;">See you on stage.</p>
       </div>
       <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px dashed rgba(255,255,255,0.48);padding-top:18px;">
+        <span style="font-size:16px;font-weight:600;color:#FFFFFF;">hultprize@du.ac.bd</span>
         <span style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:38px;background:#FFFFFF;border-radius:9px;padding:4px;box-sizing:border-box;flex-shrink:0;box-shadow:0 6px 16px rgba(11,11,36,0.2);">
           <img src="/logos/ef-hult-prize.png" alt="EF Hult Prize" style="width:100%;height:100%;object-fit:contain;display:block;" />
         </span>
-        <span style="font-size:16px;font-weight:600;color:#FFFFFF;">hultprize@du.ac.bd</span>
       </div>
     </div>
   `;
