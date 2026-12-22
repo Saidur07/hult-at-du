@@ -48,7 +48,7 @@ export function Navbar({ ready = true }: NavbarProps) {
           aria-label="Primary"
           className={cn(
             "glass-surface flex h-[52px] items-center justify-between rounded-2xl text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            condensed ? "gap-3 px-3" : "px-4 sm:px-6"
+            condensed ? "gap-3 px-3" : "gap-3 px-3 sm:px-6"
           )}
         >
           <a
@@ -74,16 +74,18 @@ export function Navbar({ ready = true }: NavbarProps) {
             </div>
           ) : null}
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <StubButton
-              href={TICKIFY_URL}
-              external={TICKIFY_URL !== "#register"}
-              size="sm"
-              className={cn(condensed ? "px-4" : "hidden sm:inline-flex")}
-            >
-              <span className="sm:hidden">Register</span>
-              <span className="hidden sm:inline">{SITE_CONFIG.registerCta}</span>
-            </StubButton>
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className={cn(!condensed && "hidden sm:block")}>
+              <StubButton
+                href={TICKIFY_URL}
+                external={TICKIFY_URL !== "#register"}
+                size="sm"
+                className="stub-btn-nav"
+              >
+                <span className="sm:hidden">Register</span>
+                <span className="hidden sm:inline">{SITE_CONFIG.registerCta}</span>
+              </StubButton>
+            </div>
 
             {!condensed ? (
               <button
@@ -92,7 +94,7 @@ export function Navbar({ ready = true }: NavbarProps) {
                 aria-controls="mobile-menu-sheet"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setMenuOpen((v) => !v)}
-                className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-white/25 bg-white/10 px-3 text-base font-semibold text-white lg:hidden"
+                className="inline-flex h-10 min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/25 bg-white/10 px-4 text-sm font-semibold text-white lg:hidden"
               >
                 {menuOpen ? "Close" : "Menu"}
               </button>

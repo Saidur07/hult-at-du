@@ -26,7 +26,7 @@ export function Sdgs() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
           <SplitHeading
             as="h2"
-            className="font-display text-[clamp(2.5rem,5.8vw,5rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-ink"
+              className="font-display text-[clamp(1.9rem,8vw,5rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-ink"
           >
             Real problems. Real{" "}
             <span className="outline-word">impact.</span>

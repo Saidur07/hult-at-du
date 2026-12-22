@@ -47,7 +47,7 @@ export function Handbook() {
         <div className="flex w-full flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SplitHeading
             as="h2"
-            className="font-display text-[clamp(2.25rem,5.5vw,4.5rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-white"
+            className="font-display text-[clamp(1.85rem,8vw,4.5rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-white"
           >
             {HANDBOOK_COPY.headlinePrefix}{" "}
             <span className="outline-word">{HANDBOOK_COPY.headlineOutline}</span>

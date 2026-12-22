@@ -139,6 +139,13 @@ body::-webkit-scrollbar {
   font-size: 16px;
 }
 
+.stub-btn-nav {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
 .stub-btn-primary {
   background: #f0359c;
   color: #ffffff;
@@ -200,11 +207,9 @@ body::-webkit-scrollbar {
   height: 10px;
   pointer-events: none;
   z-index: 20;
-  background-image: radial-gradient(
-    circle at 12px 0,
-    transparent 7px,
-    currentColor 7.5px
-  );
+  background-image: radial-gradient(circle at 12px 0,
+      transparent 7px,
+      currentColor 7.5px);
   background-size: 24px 10px;
   background-repeat: repeat-x;
 }
@@ -240,6 +245,7 @@ body::-webkit-scrollbar {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -249,6 +255,7 @@ body::-webkit-scrollbar {
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0);
   }
@@ -274,6 +281,7 @@ body::-webkit-scrollbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .marquee-track-left,
   .marquee-track-right {
     animation: none;
@@ -287,12 +295,10 @@ body::-webkit-scrollbar {
   z-index: 60;
   pointer-events: none;
   mix-blend-mode: soft-light;
-  background: radial-gradient(
-    circle 150px at var(--sp-x) var(--sp-y),
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.03) 50%,
-    transparent 100%
-  );
+  background: radial-gradient(circle 150px at var(--sp-x) var(--sp-y),
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.03) 50%,
+      transparent 100%);
 }
 
 /* Content visibility for 100+ member mosaic */
@@ -313,7 +319,14 @@ body::-webkit-scrollbar {
 .handbook-paper-right {
   background-color: #faf6ee !important;
   color: #0b0b24 !important;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/svg%3E") !important;
   border-left: 1px dashed rgba(11, 11, 36, 0.22) !important;
   box-shadow: inset 18px 0 28px rgba(11, 11, 36, 0.1) !important;
+}
+
+@media (min-width: 1024px) {
+  .handbook-cover-inner {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
 }

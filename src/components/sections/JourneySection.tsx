@@ -26,7 +26,6 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
   const dateRef = useRef<HTMLParagraphElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const isInViewRef = useRef(false);
-  const touchStartX = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
 
   const [activeIdx, setActiveIdx] = useState(0);
@@ -42,7 +41,7 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
   const activeRound = ROUNDS_DATA[activeIdx] ?? ROUNDS_DATA[0];
   const daysLeft = isClient ? computeDaysUntil(activeRound.target) : null;
 
-  // One scrubbed ScrollTrigger on the 500dvh outer wrapper (NO GSAP pin!)
+  // One ScrollTrigger on the tall outer wrapper (NO GSAP pin, NO snap)
   useEffect(() => {
     ensureGsapRegistered();
     const wrapper = wrapperRef.current;
@@ -52,13 +51,6 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
       trigger: wrapper,
       start: "top top",
       end: "bottom bottom",
-      scrub: true,
-      snap: {
-        snapTo: [0, 0.25, 0.5, 0.75, 1],
-        duration: { min: 0.2, max: 0.45 },
-        delay: 0.08,
-        ease: "power2.out",
-      },
       onToggle: (self) => {
         isInViewRef.current = self.isActive;
       },
@@ -156,20 +148,6 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeIdx, scrollToRound]);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const delta = endX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(delta) < 40) return;
-    if (delta < 0) scrollToRound(activeIdx + 1);
-    else scrollToRound(activeIdx - 1);
-  };
-
   const fillPct = Math.max(
     ((activeIdx + 1) / ROUNDS_DATA.length) * 100,
     progress * 100
@@ -184,15 +162,10 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
       ref={wrapperRef}
       id="journey"
       data-section="journey"
-      className="relative bg-ink text-white"
-      style={{ height: "500svh", minHeight: "500dvh" }}
+      className="relative h-[320svh] bg-ink text-white lg:h-[500svh]"
     >
       {/* Pure CSS sticky stage — NO GSAP pin */}
-      <div
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="sticky top-0 grid h-[100svh] w-full grid-rows-[auto_1fr_auto] overflow-clip bg-indigo px-[clamp(20px,4vw,64px)] pt-20 pb-[clamp(16px,3svh,36px)] sm:pt-24 lg:h-[100dvh]"
-      >
+      <div className="sticky top-0 grid h-[100svh] w-full grid-rows-[auto_1fr_auto] overflow-clip bg-indigo px-[clamp(20px,4vw,64px)] pt-20 pb-[clamp(16px,3svh,36px)] sm:pt-24 lg:h-[100dvh]">
         {/* Full-bleed background scene + flat ink scrim at 55% */}
         <div
           ref={bgLayerRef}
@@ -235,7 +208,7 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
             {/* Large faint outlined round number behind name */}
             <span
               aria-hidden="true"
-              className="outline-word pointer-events-none absolute -top-8 -left-2 z-0 select-none font-display text-[clamp(5rem,min(16vw,22svh),13rem)] font-extrabold leading-none text-white/15"
+              className=              "outline-word pointer-events-none absolute -top-8 -left-2 z-0 hidden select-none font-display text-[clamp(5rem,min(16vw,22svh),13rem)] font-extrabold leading-none text-white/15 sm:block"
             >
               {activeRound.code}
             </span>
@@ -243,7 +216,7 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
             <h3
               ref={nameRef}
               id="round-name-big"
-              className="relative z-10 font-display text-[clamp(28px,min(5vw,9.5svh),72px)] font-extrabold leading-[0.94] tracking-[-0.03em] text-white"
+              className="relative z-10 font-display text-[clamp(34px,9.5vw,72px)] font-extrabold leading-[0.94] tracking-[-0.03em] text-white"
             >
               {activeRound.name}
             </h3>
@@ -251,7 +224,7 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
             <p
               ref={dateRef}
               id="round-date-big"
-              className="outline-word relative z-10 font-display text-[clamp(22px,min(3.2vw,5.4svh),46px)] font-extrabold leading-[1.04] text-cyan"
+              className="outline-word relative z-10 font-display text-[clamp(26px,7.5vw,46px)] font-extrabold leading-[1.04] text-cyan"
             >
               {activeRound.date}
             </p>
@@ -297,7 +270,7 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
         {/* Bottom Row: Controls + traveling ticket-stub marker */}
         <div className="relative z-10 mx-auto w-full max-w-[1440px] space-y-3">
           {/* Active label hint on tablet/mobile */}
-          <p className="text-center text-base font-semibold text-cyan lg:hidden">
+          <p className="hidden text-center text-base font-semibold text-cyan sm:block lg:hidden">
             {activeRound.code} · {activeRound.name}
           </p>
 
@@ -323,7 +296,7 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
               aria-label="Previous round"
               disabled={activeIdx === 0}
               onClick={() => scrollToRound(activeIdx - 1)}
-              className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-ink/60 px-3 text-base font-bold text-white transition hover:border-cyan hover:text-cyan disabled:border-white/10 disabled:text-white/35"
+              className="hidden min-h-12 min-w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-ink/60 px-3 text-base font-bold text-white transition hover:border-cyan hover:text-cyan disabled:border-white/10 disabled:text-white/35 sm:inline-flex"
             >
               ←
             </button>
@@ -360,7 +333,7 @@ export function JourneySection({ lenisRef }: JourneySectionProps) {
               aria-label="Next round"
               disabled={activeIdx === ROUNDS_DATA.length - 1}
               onClick={() => scrollToRound(activeIdx + 1)}
-              className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-ink/60 px-3 text-base font-bold text-white transition hover:border-cyan hover:text-cyan disabled:border-white/10 disabled:text-white/35"
+              className="hidden min-h-12 min-w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-ink/60 px-3 text-base font-bold text-white transition hover:border-cyan hover:text-cyan disabled:border-white/10 disabled:text-white/35 sm:inline-flex"
             >
               →
             </button>

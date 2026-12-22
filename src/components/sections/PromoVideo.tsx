@@ -61,10 +61,10 @@ export function PromoVideo() {
     >
       <PerfEdge colorClass="text-ink" />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-8 lg:px-14">
         <div
           ref={frameRef}
-          className="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/15 bg-indigo text-white shadow-2xl"
+          className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/15 bg-indigo text-white shadow-2xl sm:aspect-video"
         >
           {/* Poster facade */}
           <Image
@@ -96,7 +96,7 @@ export function PromoVideo() {
               onClick={() => setLightboxOpen(true)}
               className="absolute inset-0 z-20 flex h-full w-full cursor-pointer flex-col items-center justify-center bg-ink/45 px-6 text-center transition-colors hover:bg-ink/30"
             >
-              <span className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+              <span className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-6xl">
                 Watch the promo
               </span>
               <span className="mt-3 text-base text-white/90 sm:text-lg">

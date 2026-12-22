@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import useEmblaCarousel from "embla-carousel-react";
-import { TEAM_COPY, WINGS_DATA } from "@/data/wings";
+import { TEAM_COPY, WINGS_DATA, type Wing } from "@/data/wings";
 import { MEMBERS_DATA, type TeamMember } from "@/data/members";
 import { Glass } from "@/components/ui/Glass";
 import { Counter } from "@/components/ui/Counter";
@@ -14,114 +13,127 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Draggable, ensureGsapRegistered, Flip, gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
-interface EmblaLaneProps {
-  title: string;
-  members: TeamMember[];
-  cardSize: "large" | "medium" | "small";
+interface WingMembers {
+  executives: TeamMember[];
+  coordinators: TeamMember[];
+  associates: TeamMember[];
 }
 
-function EmblaLane({ title, members, cardSize }: EmblaLaneProps) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    dragFree: true,
-    containScroll: "trimSnaps",
-  });
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  const onScroll = useCallback(() => {
-    if (!emblaApi) return;
-    const progress = Math.max(0, Math.min(1, emblaApi.scrollProgress()));
-    setScrollProgress(progress);
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    emblaApi.on("scroll", onScroll);
-    emblaApi.on("reInit", onScroll);
-    return () => {
-      emblaApi.off("scroll", onScroll);
-      emblaApi.off("reInit", onScroll);
-    };
-  }, [emblaApi, onScroll]);
-
-  const widthClass =
-    cardSize === "large"
-      ? "basis-[72%] sm:basis-[44%] lg:basis-[32%]"
-      : cardSize === "medium"
-        ? "basis-[60%] sm:basis-[32%] lg:basis-[24%]"
-        : "basis-[48%] sm:basis-[26%] lg:basis-[20%]";
-
+function MemberGrid({
+  title,
+  members,
+  columns,
+}: {
+  title: string;
+  members: TeamMember[];
+  columns: string;
+}) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-4">
-        <h4
-          className={cn(
-            "font-display font-extrabold text-ink",
-            cardSize === "large" ? "text-2xl" : "text-xl"
-          )}
-        >
-          {title}
-        </h4>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={`Previous ${title}`}
-            onClick={() => emblaApi?.scrollPrev()}
-            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-ink/15 bg-lavender/60 text-base font-bold text-ink hover:bg-lavender"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            aria-label={`Next ${title}`}
-            onClick={() => emblaApi?.scrollNext()}
-            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-ink/15 bg-lavender/60 text-base font-bold text-ink hover:bg-lavender"
-          >
-            →
-          </button>
-        </div>
-      </div>
-
-      <div
-        ref={emblaRef}
-        data-cursor="Drag"
-        className="cursor-grab overflow-hidden active:cursor-grabbing"
-      >
-        <div className="-ml-4 flex">
-          {members.map((member) => (
-            <div
-              key={member.id}
-              data-wing-card
-              className={cn("shrink-0 pl-4", widthClass)}
-            >
-              <div className="space-y-2">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink/15 bg-lavender">
-                  <Image
-                    src={member.img}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 768px) 60vw, 240px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <p className="font-display text-base font-bold text-ink">
-                  {member.name}
-                </p>
-                <p className="text-base text-ink/75">{member.role}</p>
-              </div>
+      <h4 className="font-display text-xl font-extrabold text-ink sm:text-2xl">
+        {title}
+      </h4>
+      <div className={cn("grid gap-3 sm:gap-4", columns)}>
+        {members.map((member) => (
+          <div key={member.id} data-wing-card className="min-w-0 space-y-2">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink/15 bg-lavender">
+              <Image
+                src={member.img}
+                alt={member.name}
+                fill
+                sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
+                className="object-cover object-top"
+              />
             </div>
-          ))}
+            <p className="font-display text-base font-bold text-ink">
+              {member.name}
+            </p>
+            <p className="text-sm leading-snug text-ink/75 sm:text-base">
+              {member.role}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WingButton({
+  wing,
+  active,
+  onClick,
+}: {
+  wing: Wing;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "relative flex min-h-14 w-full items-center justify-between overflow-hidden rounded-2xl px-5 py-4 text-left transition",
+        active
+          ? "text-white shadow-sm"
+          : "bg-white/75 text-ink hover:bg-white"
+      )}
+    >
+      {active ? (
+        <span
+          data-wing-indicator
+          aria-hidden="true"
+          className="absolute inset-0 rounded-2xl bg-ink"
+        />
+      ) : null}
+      <span className="relative z-10 font-display text-lg font-extrabold">
+        {wing.name}
+      </span>
+      <span className="relative z-10 text-base opacity-80">→</span>
+    </button>
+  );
+}
+
+function WingPanel({
+  wing,
+  members,
+}: {
+  wing: Wing;
+  members: WingMembers;
+}) {
+  return (
+    <div className="space-y-8 sm:space-y-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5">
+        <div>
+          <p className="text-base font-semibold text-indigo">Active Wing</p>
+          <h3 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+            {wing.name}
+          </h3>
         </div>
+        <span className="rounded-xl bg-lavender px-4 py-2 text-base font-semibold tabular-nums text-ink">
+          {wing.count}
+        </span>
       </div>
 
-      {/* Carousel progress line */}
-      <div
-        aria-hidden="true"
-        className="h-1 w-full overflow-hidden rounded-full bg-ink/10"
-      >
-        <div
-          className="h-full rounded-full bg-indigo transition-[width] duration-150"
-          style={{ width: `${Math.max(18, scrollProgress * 100)}%` }}
+      <MemberGrid
+        title="Executives"
+        members={members.executives}
+        columns="grid-cols-2 sm:grid-cols-3"
+      />
+
+      <div className="border-t border-ink/10 pt-8">
+        <MemberGrid
+          title="Coordinators"
+          members={members.coordinators}
+          columns="grid-cols-2 sm:grid-cols-4"
+        />
+      </div>
+
+      <div className="border-t border-ink/10 pt-8">
+        <MemberGrid
+          title="Associates"
+          members={members.associates}
+          columns="grid-cols-2 sm:grid-cols-4"
         />
       </div>
     </div>
@@ -141,7 +153,6 @@ export function Team() {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
 
   const wingListRef = useRef<HTMLDivElement>(null);
-  const wingPanelRef = useRef<HTMLDivElement>(null);
   const wallViewportRef = useRef<HTMLDivElement>(null);
   const wallGridRef = useRef<HTMLDivElement>(null);
   const isInteractingRef = useRef(false);
@@ -169,22 +180,23 @@ export function Team() {
     }
 
     ensureGsapRegistered();
-    const indicator = wingListRef.current.querySelector<HTMLElement>(
-      "[data-wing-indicator]"
-    );
-    const state = indicator ? Flip.getState(indicator) : null;
+    const indicators =
+      wingListRef.current.querySelectorAll<HTMLElement>("[data-wing-indicator]");
+    const state = indicators.length ? Flip.getState(indicators) : null;
 
     setActiveWingIdx(idx);
 
     window.requestAnimationFrame(() => {
-      if (state && indicator) {
+      if (state) {
         Flip.from(state, {
           duration: 0.45,
           ease: "power3.out",
         });
       }
-      if (wingPanelRef.current) {
-        const cards = wingPanelRef.current.querySelectorAll("[data-wing-card]");
+      const cards = wingListRef.current?.querySelectorAll<HTMLElement>(
+        "[data-wing-card]"
+      );
+      if (cards?.length) {
         gsap.fromTo(
           cards,
           { y: 18, opacity: 0 },
@@ -392,91 +404,46 @@ export function Team() {
 
         {mode === "wing" ? (
           <div
+            ref={wingListRef}
             id="team-wing-view"
-            className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10"
+            className="space-y-8 lg:grid lg:grid-cols-12 lg:gap-10 lg:space-y-0"
           >
-            <div
-              ref={wingListRef}
-              className="space-y-2 lg:col-span-4"
-              id="wing-selector-list"
-            >
+            <div className="space-y-3 lg:hidden">
               {WINGS_DATA.map((wing, idx) => {
                 const active = idx === activeWingIdx;
                 return (
-                  <button
-                    key={wing.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => handleSelectWing(idx)}
-                    className={cn(
-                      "relative flex min-h-14 w-full items-center justify-between overflow-hidden rounded-2xl px-5 py-4 text-left transition",
-                      active
-                        ? "text-white shadow-sm"
-                        : "bg-white/75 text-ink hover:bg-white"
-                    )}
-                  >
+                  <div key={wing.id}>
+                    <WingButton
+                      wing={wing}
+                      active={active}
+                      onClick={() => handleSelectWing(idx)}
+                    />
                     {active ? (
-                      <span
-                        data-wing-indicator
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-2xl bg-ink"
-                      />
+                      <div className="mt-3 rounded-2xl border border-ink/15 bg-white p-4 shadow-sm">
+                        <WingPanel wing={activeWing} members={wingMembers} />
+                      </div>
                     ) : null}
-                    <span className="relative z-10 font-display text-lg font-extrabold">
-                      {wing.name}
-                    </span>
-                    <span className="relative z-10 text-base opacity-80">→</span>
-                  </button>
+                  </div>
                 );
               })}
             </div>
 
             <div
-              ref={wingPanelRef}
-              className="space-y-10 rounded-3xl border border-ink/15 bg-white p-6 shadow-sm sm:p-8 lg:col-span-8"
+              className="hidden space-y-2 lg:col-span-4 lg:block"
+              id="wing-selector-list"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5">
-                <div>
-                  <p className="text-base font-semibold text-indigo">
-                    Active Wing
-                  </p>
-                  <h3
-                    id="active-wing-title"
-                    className="font-display text-2xl font-extrabold text-ink sm:text-3xl"
-                  >
-                    {activeWing.name}
-                  </h3>
-                </div>
-                <span
-                  id="active-wing-count"
-                  className="rounded-xl bg-lavender px-4 py-2 text-base font-semibold tabular-nums text-ink"
-                >
-                  {activeWing.count}
-                </span>
-              </div>
-
-              {/* Order: Executives -> Coordinators -> Associates */}
-              <EmblaLane
-                title="Executives"
-                members={wingMembers.executives}
-                cardSize="large"
-              />
-
-              <div className="border-t border-ink/10 pt-8">
-                <EmblaLane
-                  title="Coordinators"
-                  members={wingMembers.coordinators}
-                  cardSize="medium"
+              {WINGS_DATA.map((wing, idx) => (
+                <WingButton
+                  key={wing.id}
+                  wing={wing}
+                  active={idx === activeWingIdx}
+                  onClick={() => handleSelectWing(idx)}
                 />
-              </div>
+              ))}
+            </div>
 
-              <div className="border-t border-ink/10 pt-8">
-                <EmblaLane
-                  title="Associates"
-                  members={wingMembers.associates}
-                  cardSize="small"
-                />
-              </div>
+            <div className="hidden rounded-3xl border border-ink/15 bg-white p-6 shadow-sm sm:p-8 lg:col-span-8 lg:block">
+              <WingPanel wing={activeWing} members={wingMembers} />
             </div>
           </div>
         ) : (
