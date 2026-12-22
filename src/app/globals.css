@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink: #f0359c;
+  --color-magenta: #8a1252;
+  --color-indigo: #1b1b6b;
+  --color-ink: #0b0b24;
+  --color-lavender: #f4f1ff;
+  --color-cyan: #2ee6f5;
+  --color-violet: #7b5cf0;
+
+  --font-display: var(--font-syne), sans-serif;
+  --font-body: var(--font-hanken-grotesk), sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --sp-x: 50vw;
+  --sp-y: 50vh;
+}
+
+html,
+body {
+  font-family: var(--font-hanken-grotesk), sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #0b0b24;
+  background: #0b0b24;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid #2ee6f5;
+  outline-offset: 3px;
+}
+
+.outline-word {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+
+/* Poster Gradient (used only on Hero Ticket, Champion Prize Ticket, Handbook Cover, Final Tear-Off Stub) */
+.poster-gradient {
+  background: linear-gradient(135deg, #f0359c 0%, #7b5cf0 52%, #2ee6f5 100%);
+  position: relative;
+}
+
+.poster-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-position: var(--grain-x, 0%) var(--grain-y, 0%);
+}
+
+/* Glass Surface (only over photo/video/nav/popups) */
+.glass-surface {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(11, 11, 36, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Subtle Structural Line Grids */
+.structural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.structural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 36, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 36, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Ticket Shapes & Stub Buttons */
+.ticket-shape {
+  position: relative;
+  border-radius: 24px;
+  -webkit-mask-image:
+    radial-gradient(circle 14px at 50% 0, transparent 13.5px, #000 14px),
+    radial-gradient(circle 14px at 0 58%, transparent 13.5px, #000 14px),
+    radial-gradient(circle 14px at 100% 58%, transparent 13.5px, #000 14px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 14px at 50% 0, transparent 13.5px, #000 14px),
+    radial-gradient(circle 14px at 0 58%, transparent 13.5px, #000 14px),
+    radial-gradient(circle 14px at 100% 58%, transparent 13.5px, #000 14px);
+  mask-composite: intersect;
+}
+
+.stub-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 240ms var(--ease-out),
+    background-color 240ms var(--ease-out);
+  -webkit-mask-image:
+    radial-gradient(circle 7px at 0 50%, transparent 6.5px, #000 7px),
+    radial-gradient(circle 7px at 100% 50%, transparent 6.5px, #000 7px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 7px at 0 50%, transparent 6.5px, #000 7px),
+    radial-gradient(circle 7px at 100% 50%, transparent 6.5px, #000 7px);
+  mask-composite: intersect;
+}
+
+.stub-btn-sm {
+  min-height: 48px;
+  height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
+.stub-btn-primary {
+  background: #f0359c;
+  color: #ffffff;
+}
+
+.stub-btn-primary:hover {
+  background: #d92387;
+  transform: translateY(-2px);
+}
+
+.stub-btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+}
+
+.stub-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Nav Cyan Underline */
+.nav-link {
+  position: relative;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: #2ee6f5;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-out);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Perforated Edge */
+.perf-edge-top {
+  position: relative;
+}
+
+.perf-edge-top::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+  z-index: 20;
+  background-image: radial-gradient(
+    circle at 12px 0,
+    transparent 7px,
+    currentColor 7.5px
+  );
+  background-size: 24px 10px;
+  background-repeat: repeat-x;
+}
+
+/* SDG Row Sweep */
+.sdg-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.sdg-row-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sdg-color, #0b0b24);
+  transform: translateX(-101%);
+  transition: transform 360ms var(--ease-out);
+  z-index: 0;
+}
+
+.sdg-row:hover .sdg-row-fill,
+.sdg-row.is-open .sdg-row-fill {
+  transform: translateX(0);
+}
+
+.sdg-row:hover .sdg-row-title,
+.sdg-row.is-open .sdg-row-title,
+.sdg-row.is-open .sdg-row-body {
+  color: var(--sdg-text, #ffffff);
+}
+
+/* Marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track-left,
+.marquee-wrap:hover .marquee-track-right,
+.marquee-wrap:focus-within .marquee-track-left,
+.marquee-wrap:focus-within .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
+  }
+}
+
+/* Subtle 300px cursor spotlight */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    circle 150px at var(--sp-x) var(--sp-y),
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+}
+
+/* Content visibility for 100+ member mosaic */
+.member-mosaic-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 160px;
+}
+
+/* St.PageFlip warm opaque paper surfaces */
+.handbook-paper-left {
+  background-color: #f6f1e7 !important;
+  color: #0b0b24 !important;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E") !important;
+  border-right: 1px dashed rgba(11, 11, 36, 0.28) !important;
+  box-shadow: inset -18px 0 28px rgba(11, 11, 36, 0.1) !important;
+}
+
+.handbook-paper-right {
+  background-color: #faf6ee !important;
+  color: #0b0b24 !important;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E") !important;
+  border-left: 1px dashed rgba(11, 11, 36, 0.22) !important;
+  box-shadow: inset 18px 0 28px rgba(11, 11, 36, 0.1) !important;
+}
